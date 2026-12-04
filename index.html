@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <!--configuración general y metadatos de la página-->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Dulcinelly: repostería artesanal en Trujillo. Tortas por encargo, magdalenas, alfajores y postres hechos con cariño.">
+  <meta name="author" content="Dulcinelly">
+  <title>Dulcinelly | Repostería artesanal</title>
+  <link rel="icon" href="img/logo.png" type="image/png">
+
+  <!--tipografías utilizadas en el diseño-->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&family=Pacifico&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/estilos.css">
+
+  <!--cargamos la lógica después de interpretar el HTML-->
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+
+  <!--encabezado y navegación principal-->
+  <header class="encabezado">
+    <div class="contenedor barra">
+      <a href="#inicio" class="logo" aria-label="Dulcinelly, ir al inicio">
+        <!--identidad visual de la tienda-->
+        <img src="img/logo.png" alt="Logo de Dulcinelly" class="logo-icono">
+        Dulcinelly
+      </a>
+
+      <!--control del menú en pantallas pequeñas-->
+      <button type="button" class="menu-boton" id="menuBoton" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="menu" id="menu" aria-label="Menú principal">
+        <ul>
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#nosotros">Nosotros</a></li>
+          <li><a href="#productos">Productos</a></li>
+          <li><a href="#carta">Carta</a></li>
+          <li><a href="#galeria">Galería</a></li>
+          <li><a href="#contacto" class="menu-destacado">Pedir</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!--contenido principal de la página-->
+  <main>
+
+    <!--presentación inicial de Dulcinelly-->
+    <section class="portada" id="inicio">
+      <div class="contenedor portada-grid">
+        <div class="portada-texto">
+          <p class="etiqueta">Repostería artesanal · Trujillo</p>
+          <h1>Postres hechos en casa, <span>con mucho cariño</span></h1>
+          <p class="portada-desc">
+            En Dulcinelly preparamos tortas por encargo, magdalenas, alfajores y postres
+            para tus cumpleaños, reuniones o simplemente para darte un gustito.
+          </p>
+          <div class="botones">
+            <a href="#productos" class="boton boton-lleno">Ver productos</a>
+            <a href="#contacto" class="boton boton-borde">Hacer un pedido</a>
+          </div>
+          <!--el saludo y el aviso de atención se completan desde JavaScript-->
+          <p class="saludo" id="saludo"></p>
+        </div>
+
+        <figure class="portada-imagen">
+          <img src="img/portada-principal.jpeg" alt="Tortas personalizadas de Dulcinelly" width="400" height="400">
+          <!--detalles decorativos de la portada-->
+          <span class="chispa c1" aria-hidden="true"></span>
+          <span class="chispa c2" aria-hidden="true"></span>
+          <span class="chispa c3" aria-hidden="true"></span>
+          <span class="chispa c4" aria-hidden="true"></span>
+        </figure>
+      </div>
+    </section>
+
+    <!--resumen de los beneficios del servicio-->
+    <section class="beneficios" aria-label="Por qué elegirnos">
+      <ul class="contenedor beneficios-lista">
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z"/></svg>
+          <div><strong>Hecho con cariño</strong><span>Recetas caseras</span></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v4M17 3v4M3 9h18M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></svg>
+          <div><strong>Por encargo</strong><span>Pide con 48 h</span></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg>
+          <div><strong>Delivery</strong><span>En todo Trujillo</span></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM11 18h2"/></svg>
+          <div><strong>Yape y Plin</strong><span>Pago fácil</span></div>
+        </li>
+      </ul>
+    </section>
+
+    <!--historia y presentación de la tienda-->
+    <section class="seccion" id="nosotros">
+      <div class="contenedor nosotros-grid">
+        <figure class="nosotros-imagen">
+          <video autoplay muted loop playsinline preload="metadata" aria-label="Preparación de postres de Dulcinelly">
+             <source src="videos/portada-2.mp4" type="video/mp4">
+             Tu navegador no puede reproducir este video.
+          </video>
+        </figure>
+        <article class="nosotros-texto">
+          <p class="etiqueta">Nuestra historia</p>
+          <h2>Una cocina pequeña con sueños grandes</h2>
+          <p>
+            Dulcinelly nació en una cocina familiar de Trujillo, horneando tortas para los cumpleaños
+            de la familia. Hoy preparamos cada pedido como si fuera para alguien de casa:
+            con ingredientes frescos, sin apuros y cuidando cada detalle.
+          </p>
+          <p>
+            Nos encanta que cada postre sea parte de un momento especial, por eso
+            personalizamos sabores, tamaños y decoración según lo que necesites.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!--productos destacados-->
+    <section class="seccion seccion-rosa" id="productos">
+      <div class="contenedor">
+        <header class="seccion-titulo">
+          <p class="etiqueta">Lo más pedido</p>
+          <h2>Nuestros productos</h2>
+        </header>
+
+        <div class="productos">
+          <article class="producto">
+            <img src="img/torta-chocolate.jpg" alt="Torta de chocolate" width="200" height="200" loading="lazy">
+            <h3>Torta de chocolate</h3>
+            <p>Bizcocho húmedo de chocolate con fudge y fresas frescas.</p>
+            <p class="precio">desde <strong>S/ 65.00</strong></p>
+            <button type="button" class="boton boton-borde boton-agregar" onclick="agregarAlPedido('torta')">Agregar al pedido</button>
+          </article>
+          <article class="producto">
+            <img src="img/magdalenas.jpeg" alt="Magdalenas con crema y cereza" width="200" height="200" loading="lazy">
+            <h3>Magdalenas</h3>
+            <p>Vainilla o chocolate con crema batida y chispas de colores.</p>
+            <p class="precio">desde <strong>S/ 5.00</strong></p>
+            <button type="button" class="boton boton-borde boton-agregar" onclick="agregarAlPedido('magdalenas')">Agregar al pedido</button>
+          </article>
+          <article class="producto">
+            <img src="img/alfajores.jpg" alt="Alfajor relleno de manjar" width="200" height="200" loading="lazy">
+            <h3>Alfajores</h3>
+            <p>De maicena, rellenos de manjar blanco y espolvoreados con azúcar.</p>
+            <p class="precio">desde <strong>S/ 2.50</strong></p>
+            <button type="button" class="boton boton-borde boton-agregar" onclick="agregarAlPedido('alfajores')">Agregar al pedido</button>
+          </article>
+          <article class="producto">
+            <img src="img/tajada-tortaroja.jpg" alt="Porción de torta de frutos rojos" width="200" height="200" loading="lazy">
+            <h3>Porción de torta</h3>
+            <p>Cremoso, con base de galleta y cobertura de frutos rojos.</p>
+            <p class="precio">desde <strong>S/ 10.00</strong></p>
+            <button type="button" class="boton boton-borde boton-agregar" onclick="agregarAlPedido('porcion')">Agregar al pedido</button>
+          </article>
+          <article class="producto">
+            <img src="img/donas.jpeg" alt="Dona glaseada con chispas" width="200" height="200" loading="lazy">
+            <h3>Donas glaseadas</h3>
+            <p>Esponjosas, con glaseado de fresa y chispas de colores.</p>
+            <p class="precio">desde <strong>S/ 4.00</strong></p>
+            <button type="button" class="boton boton-borde boton-agregar" onclick="agregarAlPedido('donas')">Agregar al pedido</button>
+          </article>
+          <article class="producto">
+            <img src="img/galletas.jpeg" alt="Galletas con chispas de chocolate" width="200" height="200" loading="lazy">
+            <h3>Galletas</h3>
+            <p>Crocantes por fuera, suaves por dentro, con chispas de chocolate.</p>
+            <p class="precio">desde <strong>S/ 12.00</strong> <small>(docena)</small></p>
+            <button type="button" class="boton boton-borde boton-agregar" onclick="agregarAlPedido('galletas')">Agregar al pedido</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!--carta organizada por categorías y precios-->
+    <section class="seccion" id="carta">
+      <div class="contenedor">
+        <header class="seccion-titulo">
+          <p class="etiqueta">Precios</p>
+          <h2>Nuestra carta</h2>
+        </header>
+
+        <div class="carta-tabs" id="cartaTabs" role="tablist" aria-label="Categorías de la carta">
+          <button type="button" role="tab" class="carta-tab activo" id="tab-base" data-panel="base" aria-selected="true" aria-controls="panel-base"><span>Tortas y bocaditos</span></button>
+        </div>
+
+        <div class="carta-panel" id="panel-base" role="tabpanel" aria-labelledby="tab-base">
+        <div class="tablas">
+            <div class="tabla-caja">
+              <table>
+                <caption>Tortas</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Sabor</th>
+                    <th scope="col">Porción</th>
+                    <th scope="col">Mediana (12 p.)</th>
+                    <th scope="col">Grande (20 p.)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>Chocolate con fudge</td><td>S/ 8.00</td><td>S/ 65.00</td><td>S/ 100.00</td></tr>
+                  <tr><td>Tres leches</td><td>S/ 7.00</td><td>S/ 60.00</td><td>S/ 95.00</td></tr>
+                  <tr><td>Selva negra</td><td>S/ 8.00</td><td>S/ 70.00</td><td>S/ 110.00</td></tr>
+                  <tr><td>Red velvet</td><td>S/ 9.00</td><td>S/ 75.00</td><td>S/ 115.00</td></tr>
+                </tbody>
+              </table>
+            </div>
+  
+            <div class="tabla-caja">
+              <table>
+                <caption>Postres y bocaditos</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Producto</th>
+                    <th scope="col">Unidad</th>
+                    <th scope="col">Docena</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>Magdalenas</td><td>S/ 5.00</td><td>S/ 55.00</td></tr>
+                  <tr><td>Alfajores</td><td>S/ 2.50</td><td>S/ 28.00</td></tr>
+                  <tr><td>Donas glaseadas</td><td>S/ 4.00</td><td>S/ 45.00</td></tr>
+                  <tr><td>Galletas</td><td>S/ 1.20</td><td>S/ 12.00</td></tr>
+                </tbody>
+                <tfoot>
+                  <tr><td colspan="3">* Precios referenciales. La decoración personalizada tiene costo adicional.</td></tr>
+                </tfoot>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="carta-panel" id="panelDinamico" role="tabpanel" hidden></div>
+      </div>
+    </section>
+
+    <!--fotografías de los productos y del trabajo realizado-->
+    <section class="seccion seccion-chocolate" id="galeria">
+      <div class="contenedor">
+        <header class="seccion-titulo">
+          <p class="etiqueta">Detrás del horno</p>
+          <h2>Galería</h2>
+          <p class="galeria-ayuda">Haz clic en una foto para verla en grande.</p>
+        </header>
+
+        <div class="galeria">
+          <figure class="galeria-video">
+            <video controls poster="img/portada-video.jpg" preload="metadata">
+              <source src="videos/dulcinelly.mp4" type="video/mp4">
+               Tu navegador no puede reproducir este video.
+            </video>
+            <figcaption>Así preparamos nuestros postres</figcaption>
+          </figure>
+          <figure><img src="img/galeria1.jpg" alt="Cheesecake con salsa de frutos rojos" width="200" height="200" loading="lazy"></figure>
+          <figure><img src="img/galeria2.jpg" alt="Tostadas con huevos revueltos y tocino" width="200" height="200" loading="lazy"></figure>
+          <figure><img src="img/galeria3.jpg" alt="Tostada con palta y huevo" width="200" height="200" loading="lazy"></figure>
+          <figure><img src="img/galeria4.webp" alt="Frappés con crema batida y fresas" width="200" height="200" loading="lazy"></figure>
+        </div>
+      </div>
+    </section>
+
+    <!--formulario para registrar los datos del pedido-->
+    <section class="seccion" id="contacto">
+      <div class="contenedor contacto-grid">
+        <div class="contacto-info">
+          <p class="etiqueta">Pedidos</p>
+          <h2>Haz tu pedido</h2>
+          <p>Cuéntanos qué postre quieres y para cuándo. Te respondemos por WhatsApp para confirmar.</p>
+
+          <ul class="datos">
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>
+              Trujillo, La Libertad
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+              +51 986 358 682
+            </li>
+          </ul>
+
+          <table class="horario">
+            <caption>Horario de atención</caption>
+            <tbody>
+              <tr><th scope="row">Lunes a viernes</th><td>9:00 a.m. – 7:00 p.m.</td></tr>
+              <tr><th scope="row">Sábados</th><td>9:00 a.m. – 2:00 p.m.</td></tr>
+              <tr><th scope="row">Domingos</th><td>Solo entregas</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <form class="formulario" id="formulario">
+          <div class="campo">
+            <label for="nombre">Nombre completo</label>
+            <input type="text" id="nombre" name="nombre" placeholder="Ej. María López" required>
+          </div>
+          <div class="campo">
+            <label for="celular">Celular</label>
+            <input type="tel" id="celular" name="celular" placeholder="987654321" pattern="9[0-9]{8}" title="9 dígitos, empezando con 9" required>
+          </div>
+          <div class="campo">
+            <label for="fecha">Fecha de entrega</label>
+            <input type="date" id="fecha" name="fecha" required>
+            <p class="ayuda">Pedidos con 48 horas de anticipación.</p>
+          </div>
+          <fieldset class="campo">
+            <legend>Entrega</legend>
+            <div class="opciones">
+              <label><input type="radio" name="entrega" value="recojo" checked> Recojo</label>
+              <label><input type="radio" name="entrega" value="delivery"> Delivery</label>
+            </div>
+          </fieldset>
+          <fieldset class="campo campo-ancho">
+            <legend>Elige tus productos</legend>
+            <!--JavaScript genera aquí los productos y sus controles de cantidad-->
+            <div class="filtro-productos">
+              <input type="search" id="buscarProducto" placeholder="Buscar producto..." aria-label="Buscar producto" autocomplete="off">
+              <div class="filtro-categorias" id="filtroCategorias" role="group" aria-label="Filtrar por categoría"></div>
+            </div>
+            <ul class="selector-productos" id="selectorProductos"></ul>
+            <p class="sin-resultados" id="sinResultados" role="status" hidden></p>
+            <p class="selector-total">Total a pagar: <strong id="totalFormulario">S/ 0.00</strong></p>
+            <p class="error-productos" id="errorProductos" role="alert" hidden>Elige al menos un producto para enviar tu pedido.</p>
+          </fieldset>
+          <div class="campo campo-ancho">
+            <label for="mensaje">Detalles del pedido</label>
+            <textarea id="mensaje" name="mensaje" placeholder="Sabor, tamaño, dedicatoria, decoración..."></textarea>
+          </div>
+          <button type="submit" class="boton boton-lleno">Enviar pedido</button>
+          <!--mensaje que se muestra después de procesar el formulario-->
+          <p class="mensaje-formulario" id="mensajeFormulario" role="status" hidden></p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!--información final y enlaces de contacto-->
+  <footer class="pie">
+    <div class="contenedor pie-grid">
+      <div>
+        <p class="pie-logo">Dulcinelly</p>
+        <p>Repostería artesanal hecha con cariño en Trujillo.</p>
+      </div>
+      <nav aria-label="Enlaces del pie">
+        <ul class="pie-enlaces">
+          <li><a href="#productos">Productos</a></li>
+          <li><a href="#carta">Carta</a></li>
+          <li><a href="#contacto">Pedidos</a></li>
+        </ul>
+      </nav>
+      <div class="redes">
+        <a href="https://www.facebook.com/dulcinelly/" target="_blank" rel="noopener" aria-label="Facebook">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V9H7v3h2v9h3v-9h2.5l.5-3h-3V7a1 1 0 0 1 1-1h2z"/></svg>
+        </a>
+        <a href="https://www.instagram.com/dulcinellyperu/" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+        </a>
+        <a href="https://www.tiktok.com/@dulcinellyperu/" target="_blank" rel="noopener" aria-label="TikTok">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.5 3 2.5 5 5.5 5"/></svg>
+        </a>
+      </div>
+    </div>
+    <p class="copy">© <span id="anio">2026</span> Dulcinelly · Todos los derechos reservados</p>
+  </footer>
+
+  <!--ventanas que se abren sin salir de la página-->
+
+  <!--acceso rápido al pedido actual-->
+  <button type="button" class="pedido-flotante" id="botonPedido" aria-label="Ver mi pedido">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+    <span class="pedido-texto">Mi pedido</span>
+    <span class="contador" id="contadorPedido">0</span>
+  </button>
+
+  <!--detalle de los productos seleccionados-->
+  <div class="modal" id="modalPedido" role="dialog" aria-modal="true" aria-labelledby="tituloPedido">
+    <div class="modal-caja">
+      <button type="button" class="modal-cerrar" data-cerrar aria-label="Cerrar">×</button>
+      <h2 id="tituloPedido">Tu pedido</h2>
+      <p class="pedido-vacio" id="pedidoVacio">Todavía no agregaste productos. Usa los botones "Agregar al pedido".</p>
+      <ul class="lista-pedido" id="listaPedido"></ul>
+      <p class="total-pedido">Total aproximado: <strong id="totalPedido">S/ 0.00</strong></p>
+      <div class="modal-botones">
+        <button type="button" class="boton boton-borde" id="vaciarPedido">Vaciar</button>
+        <button type="button" class="boton boton-lleno" id="continuarPedido">Continuar con el pedido</button>
+      </div>
+    </div>
+  </div>
+
+  <!--vista ampliada de las fotografías-->
+  <div class="modal modal-imagen" id="modalImagen" role="dialog" aria-modal="true" aria-label="Foto ampliada">
+    <div class="modal-caja">
+      <button type="button" class="modal-cerrar" data-cerrar aria-label="Cerrar">×</button>
+      <img id="imagenAmpliada" src="img/galeria1.jpg" alt="Cheesecake con salsa de frutos rojos">
+      <p id="textoImagen"></p>
+    </div>
+  </div>
+
+  <!--confirmación antes de generar la boleta-->
+  <div class="modal" id="modalConfirmar" role="alertdialog" aria-modal="true" aria-labelledby="tituloConfirmar" aria-describedby="textoConfirmar">
+    <div class="modal-caja modal-confirmar">
+      <div class="confirmar-icono" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg>
+      </div>
+      <h2 id="tituloConfirmar">Confirmar pedido</h2>
+      <p id="textoConfirmar" class="confirmar-texto"></p>
+      <p class="confirmar-total">Total a pagar: <strong id="confirmarTotal">S/ 0.00</strong></p>
+      <div class="modal-botones">
+        <button type="button" class="boton boton-borde" id="cancelarEnvio">Cancelar</button>
+        <button type="button" class="boton boton-lleno" id="aceptarEnvio">Aceptar</button>
+      </div>
+    </div>
+  </div>
+
+  <!--resumen final que se puede compartir por WhatsApp-->
+  <div class="modal" id="modalBoleta" role="dialog" aria-modal="true" aria-labelledby="tituloBoleta">
+    <div class="modal-caja modal-boleta">
+      <button type="button" class="modal-cerrar" data-cerrar aria-label="Cerrar">×</button>
+      <header class="boleta-cabecera">
+        <h2 id="tituloBoleta">¡Gracias por tu pedido!</h2>
+        <p>Dulcinelly · Repostería artesanal<br>Trujillo, La Libertad</p>
+      </header>
+      <p class="boleta-aviso">¡Gracias por confiar en nuestros productos! Este es el resumen de tu pedido.</p>
+
+      <section class="boleta-cliente" aria-labelledby="boletaClienteTitulo">
+        <h3 id="boletaClienteTitulo">Datos del cliente</h3>
+        <p>Cliente: <span id="boletaNombre"></span></p>
+        <p>Celular: <span id="boletaCelular"></span></p>
+        <p>Fecha de entrega: <span id="boletaFecha"></span></p>
+        <p>Modalidad: <span id="boletaEntrega"></span></p>
+        <p id="boletaDetalleFila" hidden>Detalles: <span id="boletaDetalle"></span></p>
+      </section>
+
+      <h3 class="boleta-subtitulo">Detalle del pedido</h3>
+      <div class="boleta-tabla-caja">
+        <table class="boleta-tabla">
+          <thead>
+            <tr><th scope="col">Producto</th><th scope="col">Cant.</th><th scope="col">Precio</th><th scope="col">Subtotal</th></tr>
+          </thead>
+          <tbody id="boletaCuerpo"></tbody>
+        </table>
+      </div>
+      <p class="boleta-total">TOTAL A PAGAR: <strong id="boletaTotal">S/ 0.00</strong></p>
+      <p class="boleta-pendiente">Tu pedido está pendiente de confirmación por WhatsApp.</p>
+
+      <div class="boleta-botones">
+        <a class="boton boton-lleno" id="boletaWhatsapp" href="#" target="_blank" rel="noopener">Confirmar por WhatsApp</a>
+        <button type="button" class="boton boton-borde" data-cerrar>Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
